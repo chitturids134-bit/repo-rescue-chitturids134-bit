@@ -1,10 +1,17 @@
 # Campus Canteen
 
-A simple campus canteen application built with Node.js.
+A simple campus canteen application built with Node.js. It provides API endpoints for checking server health, viewing menu items and handling orders.
+
+## Tech Stack
+
+- Node.js
+- JavaScript
+- HTTP module
+- JSON
 
 ## Requirements
 
-- Node.js
+- Node.js 18 or later
 - npm
 
 ## Installation
@@ -16,7 +23,7 @@ git clone https://github.com/chitturids134-bit/repo-rescue-chitturids134-bit.git
 cd repo-rescue-chitturids134-bit
 ```
 
-Install the dependencies:
+Install dependencies:
 
 ```bash
 npm install
@@ -24,49 +31,63 @@ npm install
 
 ## Run the Application
 
-Start the server:
-
 ```bash
 npm start
 ```
 
-The application runs at:
+The server runs at:
 
-http://localhost:3000
+`http://localhost:3000`
 
-## Available Endpoints
+You can change the port using the `PORT` environment variable.
 
-- `GET /health` - Checks the server health.
-- `GET /menu` - Retrieves all menu items.
-- `/orders` - Handles order-related requests.
+## API Endpoints
+
+| Method | Endpoint  | Description                 |
+| ------ | --------- | --------------------------- |
+| GET    | `/health` | Check server health         |
+| GET    | `/menu`   | View menu items             |
+| GET    | `/orders` | Access order-related routes |
+
+## Environment Variables
+
+Create a local `.env` file if environment settings are needed.
+
+Refer to `.env.example` for the required variable names. Never commit real passwords or secret keys.
+
+| Variable            | Purpose            |
+| ------------------- | ------------------ |
+| PORT                | Server port        |
+| DB_HOST             | Database host      |
+| DB_USER             | Database username  |
+| DB_PASSWORD         | Database password  |
+| RAZORPAY_KEY_SECRET | Payment secret key |
 
 ## Run Tests
-
-Execute the test suite:
 
 ```bash
 npm test
 ```
 
-## Run Lint Check
-
-Check the project configuration:
+## Lint Configuration Check
 
 ```bash
 npm run lint
 ```
 
-## Environment Variables
-
-The application uses port `3000` by default.
-
-You can change the port by setting the `PORT` environment variable.
-
 ## Project Structure
 
 - `src/` - Application source code.
 - `src/routes/` - API route handlers.
+- `src/services/` - Application services.
+- `src/config/` - Configuration files.
 - `src/utils/` - Utility functions.
 - `data/` - Menu data.
-- `tests/` - Test files.
+- `tests/` - Automated tests.
+- `docs/` - Project documentation.
 - `scripts/` - Project scripts.
+- `.github/` - GitHub pull request template.
+
+## License
+
+MIT
